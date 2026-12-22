@@ -1,0 +1,65 @@
+{
+  "lang": "en",
+  "messages": {
+    "app": {
+      "title": "MATH-POP · Math game",
+      "brand": "MATH-POP",
+      "landscapeHint": "Portrait works best. Scroll to see the whole game."
+    },
+    "pwa": {
+      "installGame": "Install game",
+      "howToInstall": "How to install",
+      "updateReady": "Update ready",
+      "context": "Install & offline",
+      "updating": "Updating…",
+      "installTitle": "Install MATH-POP",
+      "installBody": "Add the game to your home screen for easy play.",
+      "iosTitle": "Add to Home Screen",
+      "iosBody": "Open Share, then Add to Home Screen in Safari.",
+      "unavailableTitle": "Install from your browser",
+      "unavailableBody": "Look for Install app or Add to Home Screen in your browser menu. If neither is available, keep playing in this tab.",
+      "installedTitle": "Opened as an app",
+      "installedBody": "You can keep playing here.",
+      "updateConfirmTitle": "Ready to update?",
+      "updateConfirmBody": "A new round will be ready after the update.",
+      "otherTabTitle": "Another game tab is open",
+      "otherTabBody": "Close other game tabs, then try again.",
+      "updateFailedTitle": "The update did not finish",
+      "updateFailedBody": "You can keep playing this version. Try again when you are online.",
+      "cacheNotReady": "Offline play is not ready",
+      "cacheFailedBody": "You can play while online. Check your connection and try preparing offline play again.",
+      "missingTitle": "Connect to finish setup",
+      "missingBody": "Some game files are missing. Go online, then try again.",
+      "offlineReady": "Offline · ready to play",
+      "cacheReady": "Ready for offline play",
+      "preparingCache": "Preparing offline play…",
+      "statusTitle": "App status",
+      "statusLabel": "App status: {status}"
+    },
+    "common": {
+      "close": "Close",
+      "install": "Install",
+      "back": "Back",
+      "gotIt": "Got it",
+      "updateNow": "Update now",
+      "later": "Later",
+      "checkAgain": "Check again",
+      "tryAgain": "Try again",
+      "cancel": "Cancel"
+    },
+    "settings": {
+      "title": "Settings",
+      "difficulty": "Difficulty",
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard",
+      "language": "Language",
+      "auto": "Automatic",
+      "sound": "Sound effects",
+      "soundUnavailable": "Sound temporarily unavailable",
+      "save": "Save",
+      "session": "Storage is unavailable. Changes last only until you close or reload the game.",
+      "languageName": "English"
+    }
+  }
+}

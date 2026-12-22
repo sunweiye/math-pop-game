@@ -1,0 +1,56 @@
+{
+  "game": {
+    "start": "Tap to start",
+    "ballLabel": "Number {value}",
+    "pauseTitle": "Take a little break",
+    "pauseBody": "Your game is paused.",
+    "resume": "Keep playing",
+    "restart": "Restart game",
+    "pauseNote": "Continue when you are ready.",
+    "wonTitle": "All cleared!",
+    "wonBody": "You collected all {total} numbers.",
+    "lostTitle": "One number slipped past",
+    "lostBody": "Let's try again.",
+    "replay": "Play again"
+  },
+  "hud": {
+    "clearedLabel": "CLEARED",
+    "pause": "Pause",
+    "clearedProgress": "{cleared} of {total} balls"
+  },
+  "roundSetup": {
+    "title": "Choose your game",
+    "target": "Target",
+    "operation": "Operation",
+    "addition": "Addition",
+    "subtraction": "Subtraction",
+    "subtractionHelp": "Tap either number first. We show larger − smaller.",
+    "confirm": "Start game"
+  },
+  "themes": {
+    "label": "Theme",
+    "forest": "Forest",
+    "orchard": "Orchard",
+    "station": "Station",
+    "energy": "Energy Station",
+    "ocean": "Ocean",
+    "workshop": "Workshop"
+  },
+  "themeStatus": {
+    "forestWait": "The chick is thinking. Wait a moment.",
+    "orchardFreeze": "Those two pouches need a moment.",
+    "stationSpeed": "The train is leaving. The line moves faster for a moment.",
+    "energyWait": "The robot is recalibrating. Wait a moment.",
+    "oceanFreeze": "Those two items are in bubbles for a moment.",
+    "workshopSpeed": "The conveyor moves faster for a moment.",
+    "ready": "Ready to choose again."
+  },
+  "themeGoal": {
+    "forest": "Help the chick collect number worms before they escape into the burrow.",
+    "orchard": "Pack matching number pouches before they leave the orchard.",
+    "station": "Load matching number crates before they leave the station.",
+    "energy": "Collect matching energy pieces to charge the robot before the recycle port.",
+    "ocean": "Collect matching number items before they drift beyond the buoy.",
+    "workshop": "Fit matching number blocks before they leave the building area."
+  }
+}

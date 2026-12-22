@@ -1,0 +1,35 @@
+.landscape-note {
+  display: none;
+}
+@media (orientation: landscape) {
+  .app-shell {
+    --pad-top: max(16px, env(safe-area-inset-top, 0px));
+    --pad-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+    padding-inline: max(16px, env(safe-area-inset-left, 0px))
+      max(16px, env(safe-area-inset-right, 0px));
+  }
+  .game-stack {
+    width: clamp(
+      320px,
+      min(100%, calc((100dvh - var(--pad-top) - var(--pad-bottom)) * 0.5625)),
+      480px
+    );
+  }
+}
+@media (orientation: landscape) and (max-height: 499px) {
+  .app-shell {
+    --pad-top: max(60px, env(safe-area-inset-top, 0px));
+    justify-content: flex-start;
+  }
+  .game-dialog {
+    padding-block: 20px;
+  }
+  .landscape-note {
+    display: block;
+    position: absolute;
+    top: 8px;
+    left: 16px;
+    margin: 0;
+    font-size: 12px;
+  }
+}

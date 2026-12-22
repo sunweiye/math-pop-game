@@ -1,0 +1,331 @@
+{
+  "provenance": {
+    "scope": "Theme and penalty feedback",
+    "baseFixture": "tests/fixtures/games/number-queue/speed-progress-copy.json",
+    "baseSHA": "0f8e3df6072f6aa337f0133e7008e80fbbf7959d22a13c466ae163f6648165b3",
+    "copySource": "tests/fixtures/games/number-queue/themes-copy.json",
+    "copySHA": "bef138a20b3f5138daa9f49ba67607d622382ed3b02a479cc45d7655f58eb1ab",
+    "changedOldKeys": [
+      "game.ballLabel",
+      "game.wonBody",
+      "game.lostTitle",
+      "roundSetup.subtractionHelp"
+    ],
+    "newLeafCountPerLocale": 20,
+    "preserve": "Independent translations for the base game and its themes."
+  },
+  "messages": {
+    "en": {
+      "app": {
+        "title": "MATH-POP · Math game",
+        "brand": "MATH-POP"
+      },
+      "game": {
+        "landscapeHint": "Portrait works best. Scroll to see the whole game.",
+        "start": "Tap to start",
+        "ballLabel": "Number {value}",
+        "pauseTitle": "Take a little break",
+        "pauseBody": "Your game is paused.",
+        "resume": "Keep playing",
+        "restart": "Restart game",
+        "pauseNote": "Continue when you are ready.",
+        "restartTitle": "Restart this game?",
+        "restartBody": "Your progress in this round will be reset.",
+        "keepRound": "Keep this game",
+        "wonTitle": "All cleared!",
+        "wonBody": "You collected all {total} numbers.",
+        "lostTitle": "One number slipped past",
+        "lostBody": "Let's try again.",
+        "replay": "Play again"
+      },
+      "hud": {
+        "pause": "Pause",
+        "clearedLabel": "CLEARED",
+        "clearedProgress": "{cleared} of {total} balls"
+      },
+      "pwa": {
+        "installGame": "Install game",
+        "howToInstall": "How to install",
+        "updateReady": "Update ready",
+        "context": "Install & offline",
+        "updating": "Updating…",
+        "installTitle": "Install MATH-POP",
+        "installBody": "Add the game to your home screen for easy play.",
+        "iosTitle": "Add to Home Screen",
+        "iosBody": "Open Share, then Add to Home Screen in Safari.",
+        "unavailableTitle": "Install from your browser",
+        "unavailableBody": "Look for Install app or Add to Home Screen in your browser menu. If neither is available, keep playing in this tab.",
+        "installedTitle": "Opened as an app",
+        "installedBody": "You can keep playing here.",
+        "updateConfirmTitle": "Ready to update?",
+        "updateConfirmBody": "This round will end. A new round will be ready after the update.",
+        "otherTabTitle": "Another game tab is open",
+        "otherTabBody": "Close other game tabs, then try again.",
+        "updateFailedTitle": "The update did not finish",
+        "updateFailedBody": "You can keep playing this version. Try again when you are online.",
+        "cacheNotReady": "Offline play is not ready",
+        "cacheFailedBody": "You can play while online. Check your connection and try preparing offline play again.",
+        "missingTitle": "Connect to finish setup",
+        "missingBody": "Some game files are missing. Go online, then try again.",
+        "offlineReady": "Offline · ready to play",
+        "cacheReady": "Ready for offline play",
+        "preparingCache": "Preparing offline play…",
+        "utilitiesLabel": "Installation and offline status",
+        "updateHint": "Update ready · pause to review"
+      },
+      "common": {
+        "install": "Install",
+        "back": "Back",
+        "gotIt": "Got it",
+        "updateNow": "Update now",
+        "later": "Later",
+        "checkAgain": "Check again",
+        "tryAgain": "Try again"
+      },
+      "roundSetup": {
+        "title": "Choose your game",
+        "target": "Target",
+        "operation": "Operation",
+        "addition": "Addition",
+        "subtraction": "Subtraction",
+        "subtractionHelp": "Tap either number first. We show larger − smaller.",
+        "confirm": "Start game",
+        "cancel": "Cancel"
+      },
+      "themes": {
+        "label": "Theme",
+        "forest": "Forest",
+        "orchard": "Orchard",
+        "station": "Station",
+        "energy": "Energy Station",
+        "ocean": "Ocean",
+        "workshop": "Workshop"
+      },
+      "themeStatus": {
+        "forestWait": "The chick is thinking. Wait a moment.",
+        "orchardFreeze": "Those two pouches need a moment.",
+        "stationSpeed": "The train is leaving. The line moves faster for a moment.",
+        "energyWait": "The robot is recalibrating. Wait a moment.",
+        "oceanFreeze": "Those two items are in bubbles for a moment.",
+        "workshopSpeed": "The conveyor moves faster for a moment.",
+        "ready": "Ready to choose again."
+      },
+      "themeGoal": {
+        "forest": "Help the chick collect number worms before they escape into the burrow.",
+        "orchard": "Pack matching number pouches before they leave the orchard.",
+        "station": "Load matching number crates before they leave the station.",
+        "energy": "Collect matching energy pieces to charge the robot before the recycle port.",
+        "ocean": "Collect matching number items before they drift beyond the buoy.",
+        "workshop": "Fit matching number blocks before they leave the building area."
+      }
+    },
+    "de": {
+      "app": {
+        "title": "MATH-POP · Mathe-Spiel",
+        "brand": "MATH-POP"
+      },
+      "game": {
+        "landscapeHint": "Im Hochformat geht es am besten. Scrolle, um das ganze Spiel zu sehen.",
+        "start": "Tippe zum Start",
+        "ballLabel": "Zahl {value}",
+        "pauseTitle": "Kleine Pause",
+        "pauseBody": "Dein Spiel ist pausiert.",
+        "resume": "Weiterspielen",
+        "restart": "Neu starten",
+        "pauseNote": "Spiel weiter, wenn du bereit bist.",
+        "restartTitle": "Spiel neu starten?",
+        "restartBody": "Dein Fortschritt in dieser Runde wird zurückgesetzt.",
+        "keepRound": "Spiel behalten",
+        "wonTitle": "Alle geschafft!",
+        "wonBody": "Du hast alle {total} Zahlen eingesammelt.",
+        "lostTitle": "Eine Zahl ist vorbeigerutscht",
+        "lostBody": "Versuchen wir es noch mal.",
+        "replay": "Noch mal spielen"
+      },
+      "hud": {
+        "pause": "Pause",
+        "clearedLabel": "ENTFERNT",
+        "clearedProgress": "{cleared} von {total} Bällen"
+      },
+      "pwa": {
+        "installGame": "Spiel installieren",
+        "howToInstall": "So installierst du das Spiel",
+        "updateReady": "Update bereit",
+        "context": "Installation & Offline-Spiel",
+        "updating": "Wird aktualisiert…",
+        "installTitle": "MATH-POP installieren",
+        "installBody": "Füge das Spiel zum Home-Bildschirm hinzu, damit du es leicht öffnen kannst.",
+        "iosTitle": "Zum Home-Bildschirm hinzufügen",
+        "iosBody": "Öffne in Safari „Teilen“ und dann „Zu Home-Bildschirm hinzufügen“.",
+        "unavailableTitle": "Über den Browser installieren",
+        "unavailableBody": "Suche im Browsermenü nach „App installieren“ oder „Zum Startbildschirm hinzufügen“. Gibt es beides nicht, spiele in diesem Tab weiter.",
+        "installedTitle": "Als App geöffnet",
+        "installedBody": "Du kannst hier weiterspielen.",
+        "updateConfirmTitle": "Bereit fürs Update?",
+        "updateConfirmBody": "Diese Runde endet. Nach dem Update ist eine neue Runde bereit.",
+        "otherTabTitle": "Ein anderer Spiel-Tab ist offen",
+        "otherTabBody": "Schließe die anderen Spiel-Tabs und versuche es erneut.",
+        "updateFailedTitle": "Update nicht abgeschlossen",
+        "updateFailedBody": "Du kannst diese Version weiterspielen. Versuche es erneut, wenn du online bist.",
+        "cacheNotReady": "Offline-Spiel ist nicht bereit",
+        "cacheFailedBody": "Du kannst online spielen. Prüfe deine Verbindung und bereite das Offline-Spiel erneut vor.",
+        "missingTitle": "Zum Einrichten online gehen",
+        "missingBody": "Einige Spieldateien fehlen. Gehe online und versuche es erneut.",
+        "offlineReady": "Offline · spielbereit",
+        "cacheReady": "Bereit zum Offline-Spielen",
+        "preparingCache": "Offline-Spiel wird vorbereitet…",
+        "utilitiesLabel": "Installations- und Offline-Status",
+        "updateHint": "Update bereit · zum Prüfen pausieren"
+      },
+      "common": {
+        "install": "Installieren",
+        "back": "Zurück",
+        "gotIt": "Verstanden",
+        "updateNow": "Jetzt aktualisieren",
+        "later": "Später",
+        "checkAgain": "Erneut prüfen",
+        "tryAgain": "Erneut versuchen"
+      },
+      "roundSetup": {
+        "title": "Wähle dein Spiel",
+        "target": "Zielzahl",
+        "operation": "Rechenart",
+        "addition": "Addition",
+        "subtraction": "Subtraktion",
+        "subtractionHelp": "Tippe in beliebiger Reihenfolge. Wir zeigen: größere Zahl − kleinere Zahl.",
+        "confirm": "Spiel starten",
+        "cancel": "Abbrechen"
+      },
+      "themes": {
+        "label": "Thema",
+        "forest": "Wald",
+        "orchard": "Obstgarten",
+        "station": "Bahnhof",
+        "energy": "Energie",
+        "ocean": "Meer",
+        "workshop": "Werkstatt"
+      },
+      "themeStatus": {
+        "forestWait": "Das Küken denkt nach. Warte kurz.",
+        "orchardFreeze": "Diese zwei Beutel brauchen kurz Zeit.",
+        "stationSpeed": "Der Zug fährt ab. Die Reihe bewegt sich kurz schneller.",
+        "energyWait": "Der Roboter stellt sich neu ein. Warte kurz.",
+        "oceanFreeze": "Diese zwei Dinge sind kurz in Blasen.",
+        "workshopSpeed": "Das Förderband bewegt sich kurz schneller.",
+        "ready": "Du kannst wieder wählen."
+      },
+      "themeGoal": {
+        "forest": "Hilf dem Küken, Zahlenwürmer einzusammeln, bevor sie in den Bau entwischen.",
+        "orchard": "Packe passende Zahlenbeutel ein, bevor sie den Obstgarten verlassen.",
+        "station": "Verlade passende Zahlenkisten, bevor sie den Bahnhof verlassen.",
+        "energy": "Sammle passende Energieteile für den Roboter, bevor sie den Rücklauf erreichen.",
+        "ocean": "Sammle passende Zahlenteile ein, bevor sie hinter die Boje treiben.",
+        "workshop": "Setze passende Zahlenbausteine zusammen, bevor sie die Baustelle verlassen."
+      }
+    },
+    "zh": {
+      "app": {
+        "title": "MATH-POP · 数学游戏",
+        "brand": "MATH-POP"
+      },
+      "game": {
+        "landscapeHint": "竖屏玩更方便。滚动查看整个游戏。",
+        "start": "点一下开始",
+        "ballLabel": "数字 {value}",
+        "pauseTitle": "休息一下",
+        "pauseBody": "游戏已暂停。",
+        "resume": "继续玩",
+        "restart": "重新开始",
+        "pauseNote": "准备好了再继续。",
+        "restartTitle": "重新开始吗？",
+        "restartBody": "本局清除进度将清零。",
+        "keepRound": "保留本局",
+        "wonTitle": "全部消除啦！",
+        "wonBody": "你收集了全部 {total} 个数字！",
+        "lostTitle": "有个数字溜走啦",
+        "lostBody": "再试一次吧。",
+        "replay": "再玩一次"
+      },
+      "hud": {
+        "pause": "暂停",
+        "clearedLabel": "已清除",
+        "clearedProgress": "{cleared} 个，共 {total} 个球"
+      },
+      "pwa": {
+        "installGame": "安装游戏",
+        "howToInstall": "安装方法",
+        "updateReady": "有可用更新",
+        "context": "安装与离线",
+        "updating": "正在更新…",
+        "installTitle": "安装 MATH-POP",
+        "installBody": "将游戏添加到主屏幕，方便随时打开。",
+        "iosTitle": "添加到主屏幕",
+        "iosBody": "在 Safari 中打开“共享”，再点“添加到主屏幕”。",
+        "unavailableTitle": "从浏览器安装",
+        "unavailableBody": "在浏览器菜单中查找“安装应用”或“添加到主屏幕”。如果都没有，可以继续在这个标签页里玩。",
+        "installedTitle": "已在应用中打开",
+        "installedBody": "可以继续在这里玩。",
+        "updateConfirmTitle": "准备更新吗？",
+        "updateConfirmBody": "本局将结束。更新后可以开始新一局。",
+        "otherTabTitle": "还有其他游戏标签页开着",
+        "otherTabBody": "请先关闭其他游戏标签页，再重试。",
+        "updateFailedTitle": "更新未完成",
+        "updateFailedBody": "可以继续玩当前版本。联网后再重试。",
+        "cacheNotReady": "离线游戏尚未就绪",
+        "cacheFailedBody": "联网时可以玩。请检查网络连接，再试着准备离线游戏。",
+        "missingTitle": "联网以完成准备",
+        "missingBody": "部分游戏文件缺失。请联网后重试。",
+        "offlineReady": "离线中 · 可以玩",
+        "cacheReady": "已可离线游玩",
+        "preparingCache": "正在准备离线游戏…",
+        "utilitiesLabel": "安装和离线状态",
+        "updateHint": "有更新可用 · 暂停后查看"
+      },
+      "common": {
+        "install": "安装",
+        "back": "返回",
+        "gotIt": "知道了",
+        "updateNow": "立即更新",
+        "later": "稍后",
+        "checkAgain": "重新检查",
+        "tryAgain": "重试"
+      },
+      "roundSetup": {
+        "title": "选好再开始",
+        "target": "目标",
+        "operation": "运算",
+        "addition": "加法",
+        "subtraction": "减法",
+        "subtractionHelp": "先点哪个数字都可以，算式显示较大的数减较小的数。",
+        "confirm": "开始游戏",
+        "cancel": "取消"
+      },
+      "themes": {
+        "label": "主题",
+        "forest": "森林",
+        "orchard": "果园",
+        "station": "车站",
+        "energy": "能量站",
+        "ocean": "海洋",
+        "workshop": "积木工坊"
+      },
+      "themeStatus": {
+        "forestWait": "小鸡在想一想，请稍等。",
+        "orchardFreeze": "这两个果袋要等一下。",
+        "stationSpeed": "列车要出发了，队伍会短暂加快。",
+        "energyWait": "机器人在校准，请稍等。",
+        "oceanFreeze": "这两个物件被泡泡罩住了，请稍等。",
+        "workshopSpeed": "传送带会短暂加快。",
+        "ready": "可以继续选择了。"
+      },
+      "themeGoal": {
+        "forest": "帮小鸡配对收走数字虫，别让它们逃进虫洞。",
+        "orchard": "把数字果袋配对装箱，别让它们离开果园。",
+        "station": "把数字货箱配对装车，别让它们错过本站。",
+        "energy": "配对能量片给机器人充能，别让它们滑进回收口。",
+        "ocean": "配对回收数字物件，别让它们漂过浮标。",
+        "workshop": "配对数字积木来搭建，别让它们运出施工区。"
+      }
+    }
+  }
+}

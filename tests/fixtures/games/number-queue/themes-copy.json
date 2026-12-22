@@ -1,0 +1,110 @@
+{
+  "en": {
+    "themes": {
+      "label": "Theme",
+      "forest": "Forest",
+      "orchard": "Orchard",
+      "station": "Station",
+      "energy": "Energy Station",
+      "ocean": "Ocean",
+      "workshop": "Workshop"
+    },
+    "themeStatus": {
+      "forestWait": "The chick is thinking. Wait a moment.",
+      "orchardFreeze": "Those two pouches need a moment.",
+      "stationSpeed": "The train is leaving. The line moves faster for a moment.",
+      "energyWait": "The robot is recalibrating. Wait a moment.",
+      "oceanFreeze": "Those two items are in bubbles for a moment.",
+      "workshopSpeed": "The conveyor moves faster for a moment.",
+      "ready": "Ready to choose again."
+    },
+    "game": {
+      "ballLabel": "Number {value}",
+      "wonBody": "You collected all {total} numbers.",
+      "lostTitle": "One number slipped past"
+    },
+    "roundSetup": {
+      "subtractionHelp": "Tap either number first. We show larger − smaller."
+    },
+    "themeGoal": {
+      "forest": "Help the chick collect number worms before they escape into the burrow.",
+      "orchard": "Pack matching number pouches before they leave the orchard.",
+      "station": "Load matching number crates before they leave the station.",
+      "energy": "Collect matching energy pieces to charge the robot before the recycle port.",
+      "ocean": "Collect matching number items before they drift beyond the buoy.",
+      "workshop": "Fit matching number blocks before they leave the building area."
+    }
+  },
+  "de": {
+    "themes": {
+      "label": "Thema",
+      "forest": "Wald",
+      "orchard": "Obstgarten",
+      "station": "Bahnhof",
+      "energy": "Energiestation",
+      "ocean": "Meer",
+      "workshop": "Bauwerkstatt"
+    },
+    "themeStatus": {
+      "forestWait": "Das Küken denkt nach. Warte kurz.",
+      "orchardFreeze": "Diese zwei Beutel brauchen kurz Zeit.",
+      "stationSpeed": "Der Zug fährt ab. Die Reihe bewegt sich kurz schneller.",
+      "energyWait": "Der Roboter stellt sich neu ein. Warte kurz.",
+      "oceanFreeze": "Diese zwei Dinge sind kurz in Blasen.",
+      "workshopSpeed": "Das Förderband bewegt sich kurz schneller.",
+      "ready": "Du kannst wieder wählen."
+    },
+    "game": {
+      "ballLabel": "Zahl {value}",
+      "wonBody": "Du hast alle {total} Zahlen eingesammelt.",
+      "lostTitle": "Eine Zahl ist vorbeigerutscht"
+    },
+    "roundSetup": {
+      "subtractionHelp": "Tippe in beliebiger Reihenfolge. Wir zeigen: größere Zahl − kleinere Zahl."
+    },
+    "themeGoal": {
+      "forest": "Hilf dem Küken, Zahlenwürmer einzusammeln, bevor sie in den Bau entwischen.",
+      "orchard": "Packe passende Zahlenbeutel ein, bevor sie den Obstgarten verlassen.",
+      "station": "Verlade passende Zahlenkisten, bevor sie den Bahnhof verlassen.",
+      "energy": "Sammle passende Energieteile für den Roboter, bevor sie den Rücklauf erreichen.",
+      "ocean": "Sammle passende Zahlenteile ein, bevor sie hinter die Boje treiben.",
+      "workshop": "Setze passende Zahlenbausteine zusammen, bevor sie die Baustelle verlassen."
+    }
+  },
+  "zh": {
+    "themes": {
+      "label": "主题",
+      "forest": "森林",
+      "orchard": "果园",
+      "station": "车站",
+      "energy": "能量站",
+      "ocean": "海洋",
+      "workshop": "积木工坊"
+    },
+    "themeStatus": {
+      "forestWait": "小鸡在想一想，请稍等。",
+      "orchardFreeze": "这两个果袋要等一下。",
+      "stationSpeed": "列车要出发了，队伍会短暂加快。",
+      "energyWait": "机器人在校准，请稍等。",
+      "oceanFreeze": "这两个物件被泡泡罩住了，请稍等。",
+      "workshopSpeed": "传送带会短暂加快。",
+      "ready": "可以继续选择了。"
+    },
+    "game": {
+      "ballLabel": "数字 {value}",
+      "wonBody": "你收集了全部 {total} 个数字！",
+      "lostTitle": "有个数字溜走啦"
+    },
+    "roundSetup": {
+      "subtractionHelp": "先点哪个数字都可以，算式显示较大的数减较小的数。"
+    },
+    "themeGoal": {
+      "forest": "帮小鸡配对收走数字虫，别让它们逃进虫洞。",
+      "orchard": "把数字果袋配对装箱，别让它们离开果园。",
+      "station": "把数字货箱配对装车，别让它们错过本站。",
+      "energy": "配对能量片给机器人充能，别让它们滑进回收口。",
+      "ocean": "配对回收数字物件，别让它们漂过浮标。",
+      "workshop": "配对数字积木来搭建，别让它们运出施工区。"
+    }
+  }
+}

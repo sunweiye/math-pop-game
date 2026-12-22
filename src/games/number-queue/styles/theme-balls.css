@@ -1,0 +1,71 @@
+.nq-theme .ball-art {
+  top: -6px;
+}
+.nq-theme .ball-position.is-entering {
+  clip-path: inset(-6px -6px -6px var(--entry-clip-left));
+}
+/* Disable the platform tap flash only on game pieces. Keep keyboard focus visible. */
+.nq-theme .ball {
+  -webkit-tap-highlight-color: transparent;
+  appearance: none;
+}
+.nq-theme .ball:active {
+  background: transparent;
+}
+.nq-theme .ball-number {
+  color: var(--nq-theme-ink);
+}
+/* The number face is smaller than the hit target. A gold mark also identifies selection by shape. */
+.nq-theme .ball[aria-pressed='true'] .ball-number {
+  left: 5px;
+  top: 5px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--nq-theme-selected);
+}
+.nq-theme[data-theme='ocean'] .ball[aria-pressed='true'] .ball-number,
+.nq-theme[data-theme='orchard'] .ball[aria-pressed='true'] .ball-number,
+.nq-theme[data-theme='workshop'] .ball[aria-pressed='true'] .ball-number {
+  top: 7px;
+}
+.nq-theme .ball[aria-pressed='true'] .ball-number::after {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  left: 14px;
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+  background: #ffdf60;
+}
+.ball-inner.is-unavailable::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 2px dashed var(--nq-theme-pending);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.ball-inner.is-frozen::before {
+  z-index: 1;
+  border: 3px solid #247bae;
+  border-radius: 13px;
+  background:
+    linear-gradient(140deg, #fff 14%, transparent 15% 65%, #fff9 66% 73%, transparent 74%),
+    linear-gradient(45deg, #56bbf5 18%, #d2f6ffba 19% 73%, #77d7ff 74%);
+  box-shadow: inset 0 0 0 2px #e6fcff;
+}
+.nq-theme .is-frozen .ball-number {
+  z-index: 2;
+}
+.theme-lock {
+  position: absolute;
+  z-index: 3;
+  top: -9px;
+  right: -3px;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}

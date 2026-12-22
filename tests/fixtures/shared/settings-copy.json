@@ -1,0 +1,44 @@
+{
+  "en": {
+    "title": "Settings",
+    "difficulty": "Difficulty",
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Hard",
+    "language": "Language",
+    "auto": "Automatic",
+    "sound": "Sound effects",
+    "soundUnavailable": "Sound temporarily unavailable",
+    "save": "Save",
+    "session": "Storage is unavailable. Changes last only until you close or reload the game.",
+    "languageName": "English"
+  },
+  "de": {
+    "title": "Einstellungen",
+    "difficulty": "Schwierigkeit",
+    "easy": "Leicht",
+    "medium": "Mittel",
+    "hard": "Schwer",
+    "language": "Sprache",
+    "auto": "Automatisch",
+    "sound": "Soundeffekte",
+    "soundUnavailable": "Ton vorübergehend nicht verfügbar",
+    "save": "Speichern",
+    "session": "Speichern nicht möglich. Änderungen gelten nur bis zum Schließen oder Neuladen.",
+    "languageName": "Deutsch"
+  },
+  "zh": {
+    "title": "设置",
+    "difficulty": "游戏难度",
+    "easy": "简单",
+    "medium": "中等",
+    "hard": "困难",
+    "language": "语言",
+    "auto": "跟随系统",
+    "sound": "游戏音效",
+    "soundUnavailable": "声音暂时不可用",
+    "save": "保存",
+    "session": "无法使用本地存储，设置仅在关闭或刷新游戏前有效。",
+    "languageName": "简体中文"
+  }
+}

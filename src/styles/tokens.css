@@ -1,0 +1,18 @@
+/* Shared colors, typography, and shadows for the application shell and controls. */
+:root {
+  --mp-sky: #baf2ff;
+  --mp-meadow: #e2f9cf;
+  --mp-ink: #2c3e50;
+  --mp-surface: #fcfff7;
+  --mp-focus: #176bb0;
+  --mp-disabled-ink: #566a5c;
+  --mp-info: #c9eaff;
+  --mp-success: #d4f5de;
+  --mp-warning: #ffd08a;
+  --mp-scrim: rgb(24 62 60 / 44%);
+  --mp-background: linear-gradient(180deg, var(--mp-sky), var(--mp-meadow));
+  --mp-primary-gradient: linear-gradient(165deg, #b6f3ff 0%, #7acffa 42%, #4ab5f6 100%);
+  --mp-font: 'Arial Rounded MT Bold', 'Trebuchet MS', system-ui, sans-serif;
+  --mp-shadow-control: 0 4px 0 #679599, 0 3px 6px rgb(25 79 86 / 16%);
+  --mp-shadow-panel: 0 5px 10px rgb(23 72 62 / 14%);
+}

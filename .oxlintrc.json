@@ -1,0 +1,19 @@
+{
+  "extends": ["./.oxlint-promises.json"],
+  "plugins": ["typescript", "vue"],
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "eqeqeq": "error",
+    "prefer-const": "error",
+    "no-var": "error",
+    "vue/define-props-declaration": "error",
+    "vue/no-lifecycle-after-await": "error",
+    "vue/no-watch-after-await": "error",
+    "curly": ["error", "all"],
+    "no-nested-ternary": "error",
+    "typescript/consistent-type-imports": "error",
+    "vue/require-typed-ref": "error"
+  }
+}

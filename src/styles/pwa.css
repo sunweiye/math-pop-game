@@ -1,0 +1,115 @@
+.pwa-dialog {
+  width: min(100%, 448px);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+.pwa-context {
+  margin: 0;
+  font-size: 18px !important;
+}
+.pwa-context,
+.pwa-dialog > .dialog-title {
+  flex-shrink: 0;
+}
+.pwa-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 16px 0;
+}
+.pwa-dialog > .dialog-title {
+  margin: 12px 0 0;
+  font-size: 22px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.pwa-content p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.dialog-actions {
+  flex-shrink: 0;
+  display: grid;
+  gap: 12px;
+}
+.app-status-button {
+  display: block;
+  position: absolute;
+  left: calc(100% * 292 / 360);
+  top: calc(100% * 6 / 56);
+  width: calc(100% * 52 / 360);
+  height: calc(100% * 50 / 56);
+  pointer-events: auto;
+  padding: 0;
+  border: 2px solid white;
+  border-radius: 17px;
+  background: var(--mp-info);
+}
+.app-shell .app-status-button {
+  color: #253e4a;
+  --status-badge-contrast: white;
+  --status-update-dot: #ffcb45;
+}
+@media (forced-colors: active) {
+  .app-shell .app-status-button {
+    color: ButtonText;
+    --status-badge-contrast: ButtonFace;
+    --status-update-dot: currentColor;
+  }
+  .app-shell .app-status-button:disabled {
+    color: GrayText;
+  }
+}
+.app-status-button:focus-visible {
+  outline-offset: 1px;
+}
+.app-status-button[data-status='error'] {
+  background: var(--mp-warning);
+}
+.app-status-button[data-status='installed'] {
+  background: var(--mp-success);
+}
+.app-status-button > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.app-status-dialog {
+  width: min(100%, 352px);
+  text-align: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  gap: 8px;
+}
+.app-status-dialog > .dialog-title,
+.app-status-dialog > p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.app-status-dialog > p + p {
+  font-size: 14px;
+}
+.app-status-dialog .dialog-actions {
+  gap: 8px;
+}
+.app-status-dialog .action {
+  min-height: 48px;
+  padding: 6px 8px;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+  background: var(--mp-info);
+}
+.app-status-dialog .warning {
+  background: var(--mp-warning);
+}
+.app-status-dialog .secondary {
+  background: #e2efea;
+}
+.cache-status:focus {
+  outline: 3px solid var(--mp-focus);
+}

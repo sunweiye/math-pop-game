@@ -1,0 +1,20 @@
+:root {
+  --mp-shadow-stage: 0 10px 36px #24534230;
+}
+
+.game-frame {
+  --nq-accent: #268363;
+  --nq-control-surface: white;
+}
+
+.nq-theme {
+  --nq-answer-error: #b84f52;
+  --nq-penalty-border: #33495b;
+  --nq-fall-danger: #af2438;
+}
+
+.round-setup-dialog {
+  --nq-choice-border: #c0dcd3;
+  --nq-choice-surface: #f1f8f3;
+  --nq-choice-radius: 14px;
+}

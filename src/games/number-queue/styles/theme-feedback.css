@@ -1,0 +1,87 @@
+@media (prefers-reduced-motion: reduce) {
+  .nq-theme .progress-pulse,
+  .nq-theme .target-equation[data-error-active],
+  .nq-theme .ball-inner[data-error-active] {
+    animation: none;
+  }
+}
+
+.nq-theme .fall-marker {
+  position: absolute;
+  color: var(--nq-fall-danger);
+  width: 44px;
+  height: 48px;
+  left: 22px;
+  top: -36px;
+}
+.nq-theme.is-static-fall .theme-endpoint {
+  filter: drop-shadow(0 0 3px var(--nq-fall-danger));
+}
+.nq-theme.is-static-fall .ball-inner {
+  box-shadow: 0 0 0 3px var(--nq-fall-danger);
+}
+.nq-theme .ball-position.is-falling {
+  pointer-events: none;
+  offset-path: var(--fall-path);
+  offset-anchor: center;
+  offset-rotate: 0deg;
+  animation:
+    nq-pull var(--fall-delay) linear forwards,
+    nq-drop var(--nq-fall-drop-duration) ease-in var(--fall-delay) forwards;
+}
+
+@media (forced-colors: active) {
+  .nq-theme,
+  .theme-choices {
+    --nq-icon-contrast: Canvas;
+  }
+  .theme-choice-check,
+  .theme-state > svg,
+  .nq-theme .fall-marker,
+  .theme-endpoint > .theme-danger {
+    color: CanvasText;
+  }
+  .theme-endpoint > .theme-danger ellipse {
+    fill: Canvas;
+    stroke: currentColor;
+  }
+  .nq-theme .speed-arrows {
+    color: Canvas;
+    --nq-speed-outline: CanvasText;
+  }
+  .nq-theme .penalty-countdown {
+    background: Canvas;
+    border-color: CanvasText;
+  }
+  .nq-theme .penalty-countdown > span {
+    /* Keep the system ink visible instead of mapping both backgrounds to Canvas. */
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+  /* An explicit disabled color lets Chromium repaint digits that can retain GrayText on enable. */
+  .nq-theme .ball:disabled .ball-number {
+    color: GrayText;
+  }
+}
+
+@keyframes nq-pull {
+  from {
+    offset-distance: var(--fall-start);
+  }
+  to {
+    offset-distance: calc(100% - var(--fall-radius));
+  }
+}
+
+@keyframes nq-drop {
+  from {
+    offset-distance: calc(100% - var(--fall-radius));
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    offset-distance: 100%;
+    transform: scale(0) rotate(60deg);
+    opacity: 0;
+  }
+}

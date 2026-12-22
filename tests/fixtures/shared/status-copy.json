@@ -1,0 +1,32 @@
+{
+  "en": {
+    "pwa": {
+      "statusTitle": "App status",
+      "statusLabel": "App status: {status}",
+      "updateConfirmBody": "A new round will be ready after the update."
+    },
+    "common": {
+      "close": "Close"
+    }
+  },
+  "de": {
+    "pwa": {
+      "statusTitle": "App-Status",
+      "statusLabel": "App-Status: {status}",
+      "updateConfirmBody": "Nach dem Update kannst du eine neue Runde starten."
+    },
+    "common": {
+      "close": "Schließen"
+    }
+  },
+  "zh": {
+    "pwa": {
+      "statusTitle": "应用状态",
+      "statusLabel": "应用状态：{status}",
+      "updateConfirmBody": "更新后可以开始新一局。"
+    },
+    "common": {
+      "close": "关闭"
+    }
+  }
+}

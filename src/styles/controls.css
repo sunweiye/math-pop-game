@@ -1,0 +1,39 @@
+.app-shell button {
+  color: inherit;
+  font-family: inherit;
+  font-weight: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.app-shell button:disabled {
+  cursor: default;
+}
+.app-shell :focus-visible {
+  outline: 3px solid var(--mp-focus);
+  outline-offset: 3px;
+}
+.action {
+  min-height: 52px;
+  min-width: 52px;
+  padding: 10px 12px;
+  border: 2px solid white;
+  border-radius: 18px;
+  background: var(--mp-primary-gradient);
+  font-size: 18px;
+  line-height: 1.25;
+  box-shadow: var(--mp-shadow-control);
+}
+.action.green {
+  background: linear-gradient(#b8f29d, #6cda8b);
+}
+.action.yellow {
+  background: linear-gradient(#fff1a3, #ffd13b);
+}
+.action.secondary {
+  background: #e9f4eb;
+}
+.action:disabled {
+  color: var(--mp-disabled-ink);
+  background: #dce5dd;
+  box-shadow: none;
+}

@@ -1,0 +1,105 @@
+.start-button {
+  position: absolute;
+  left: 60px;
+  top: 568px;
+  width: 240px;
+  z-index: 40;
+}
+.round-setup-dialog {
+  width: min(100%, 405.333px);
+  padding-inline: 12px;
+  display: grid;
+  gap: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.setup-field {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.setup-field legend {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 16px;
+  line-height: 22px;
+}
+.setup-targets,
+.setup-operations {
+  display: grid;
+  gap: 8px;
+}
+.setup-targets {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.setup-operations {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.setup-choice {
+  position: relative;
+  min-width: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.setup-choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+}
+.setup-choice-content {
+  min-height: 48px;
+  padding: 4px;
+  border: 3px dashed var(--nq-choice-border);
+  border-radius: var(--nq-choice-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--nq-choice-surface);
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 800;
+}
+.setup-choice input:checked + .setup-choice-content {
+  border-style: solid;
+  border-color: #237246;
+  background: #dff5d8;
+}
+.setup-choice input:focus-visible + .setup-choice-content {
+  outline: 3px solid var(--mp-focus);
+  outline-offset: 2px;
+}
+.setup-operations .setup-choice-content {
+  min-height: 64px;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 16px;
+  line-height: 22px;
+  overflow-wrap: anywhere;
+}
+.setup-symbol {
+  font-size: 28px;
+  line-height: 30px;
+}
+.round-setup-dialog .setup-help {
+  margin: 0;
+  font-size: 16px;
+  line-height: 22px;
+}
+.setup-actions {
+  display: grid;
+  gap: 8px;
+}
+.setup-actions .action {
+  width: 100%;
+  min-height: 48px;
+}
+@media (min-width: 360px) {
+  .setup-targets {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}

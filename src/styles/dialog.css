@@ -1,0 +1,45 @@
+.modal-scrim {
+  --modal-pad-top: max(16px, env(safe-area-inset-top, 0px));
+  --modal-pad-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  position: fixed;
+  inset: 0;
+  padding: var(--modal-pad-top) max(16px, env(safe-area-inset-right, 0px)) var(--modal-pad-bottom)
+    max(16px, env(safe-area-inset-left, 0px));
+  display: grid;
+  place-items: center;
+  background: var(--mp-scrim);
+  z-index: 60;
+}
+.dialog {
+  max-height: calc(100dvh - var(--modal-pad-top) - var(--modal-pad-bottom));
+  overflow: hidden;
+  background: var(--mp-surface);
+  border: 3px solid white;
+  border-radius: 26px;
+  padding: 24px 18px;
+  box-shadow: var(--mp-shadow-panel);
+  text-align: center;
+}
+.dialog .dialog-title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.25;
+}
+.dialog p {
+  font-size: 15px;
+  line-height: 1.45;
+}
+.game-dialog {
+  width: min(84.444vw, 100%, 405.333px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.game-dialog > .dialog-title,
+.game-dialog > p,
+.game-dialog > .action {
+  flex-shrink: 0;
+}
+.game-dialog > p {
+  margin: 0;
+}

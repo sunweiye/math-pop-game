@@ -1,0 +1,49 @@
+{
+  "provenance": {
+    "status": "Independent reference for the eight round setup messages.",
+    "baseFixture": "tests/fixtures/games/number-queue/language-copy.json",
+    "baseFixtureSHA": "6125d0f22b394c164472503459ce2b42449efaf9676e56d5708be9f33fc6fcdb",
+    "baseCopyKeysPerLanguage": 56,
+    "newKeysPerLanguage": 8,
+    "expectedCombinedKeysPerLanguage": 64,
+    "method": "The eight messages are independent of the app catalogs."
+  },
+  "messages": {
+    "en": {
+      "roundSetup": {
+        "title": "Choose your game",
+        "target": "Target",
+        "operation": "Operation",
+        "addition": "Addition",
+        "subtraction": "Subtraction",
+        "subtractionHelp": "Tap either ball first. We show larger − smaller.",
+        "confirm": "Start game",
+        "cancel": "Cancel"
+      }
+    },
+    "de": {
+      "roundSetup": {
+        "title": "Wähle dein Spiel",
+        "target": "Zielzahl",
+        "operation": "Rechenart",
+        "addition": "Addition",
+        "subtraction": "Subtraktion",
+        "subtractionHelp": "Tippe in beliebiger Reihenfolge. Wir zeigen: größere Zahl − kleinere Zahl.",
+        "confirm": "Spiel starten",
+        "cancel": "Abbrechen"
+      }
+    },
+    "zh": {
+      "roundSetup": {
+        "title": "选好再开始",
+        "target": "目标",
+        "operation": "运算",
+        "addition": "加法",
+        "subtraction": "减法",
+        "subtractionHelp": "先点哪个球都可以，算式显示较大的数减较小的数。",
+        "confirm": "开始游戏",
+        "cancel": "取消"
+      }
+    }
+  }
+}

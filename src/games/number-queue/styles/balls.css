@@ -1,0 +1,66 @@
+.ball-position {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 52px;
+  height: 52px;
+  z-index: 20;
+}
+.ball-position.is-entering {
+  clip-path: inset(-4px -6px -8px var(--entry-clip-left));
+  pointer-events: none;
+}
+.ball {
+  display: block;
+  position: relative;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+.ball-inner {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.ball-inner.is-error::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 3px var(--nq-answer-error);
+}
+.ball:focus-visible {
+  outline-offset: -3px;
+}
+.target-equation[data-error-active] {
+  animation: equation-error var(--nq-error-shake-duration) ease-out;
+}
+.ball-inner[data-error-active] {
+  animation: ball-error var(--nq-error-shake-duration) ease-out;
+}
+.ball-art {
+  position: absolute;
+  left: -6px;
+  top: -4px;
+  width: 64px;
+  height: 64px;
+}
+.ball-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ball-number {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  width: 52px;
+  line-height: 36px;
+  font-size: 24px;
+  font-weight: 800;
+  text-align: center;
+}

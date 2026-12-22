@@ -1,0 +1,65 @@
+{
+  "lang": "de",
+  "messages": {
+    "app": {
+      "title": "MATH-POP · Mathe-Spiel",
+      "brand": "MATH-POP",
+      "landscapeHint": "Im Hochformat geht es am besten. Scrolle, um das ganze Spiel zu sehen."
+    },
+    "pwa": {
+      "installGame": "Spiel installieren",
+      "howToInstall": "So installierst du das Spiel",
+      "updateReady": "Update bereit",
+      "context": "Installation & Offline-Spiel",
+      "updating": "Wird aktualisiert…",
+      "installTitle": "MATH-POP installieren",
+      "installBody": "Füge das Spiel zum Home-Bildschirm hinzu, damit du es leicht öffnen kannst.",
+      "iosTitle": "Zum Home-Bildschirm hinzufügen",
+      "iosBody": "Öffne in Safari „Teilen“ und dann „Zu Home-Bildschirm hinzufügen“.",
+      "unavailableTitle": "Über den Browser installieren",
+      "unavailableBody": "Suche im Browsermenü nach „App installieren“ oder „Zum Startbildschirm hinzufügen“. Gibt es beides nicht, spiele in diesem Tab weiter.",
+      "installedTitle": "Als App geöffnet",
+      "installedBody": "Du kannst hier weiterspielen.",
+      "updateConfirmTitle": "Bereit fürs Update?",
+      "updateConfirmBody": "Nach dem Update kannst du eine neue Runde starten.",
+      "otherTabTitle": "Ein anderer Spiel-Tab ist offen",
+      "otherTabBody": "Schließe die anderen Spiel-Tabs und versuche es erneut.",
+      "updateFailedTitle": "Update nicht abgeschlossen",
+      "updateFailedBody": "Du kannst diese Version weiterspielen. Versuche es erneut, wenn du online bist.",
+      "cacheNotReady": "Offline-Spiel ist nicht bereit",
+      "cacheFailedBody": "Du kannst online spielen. Prüfe deine Verbindung und bereite das Offline-Spiel erneut vor.",
+      "missingTitle": "Zum Einrichten online gehen",
+      "missingBody": "Einige Spieldateien fehlen. Gehe online und versuche es erneut.",
+      "offlineReady": "Offline · spielbereit",
+      "cacheReady": "Bereit zum Offline-Spielen",
+      "preparingCache": "Offline-Spiel wird vorbereitet…",
+      "statusTitle": "App-Status",
+      "statusLabel": "App-Status: {status}"
+    },
+    "common": {
+      "close": "Schließen",
+      "install": "Installieren",
+      "back": "Zurück",
+      "gotIt": "Verstanden",
+      "updateNow": "Jetzt aktualisieren",
+      "later": "Später",
+      "checkAgain": "Erneut prüfen",
+      "tryAgain": "Erneut versuchen",
+      "cancel": "Abbrechen"
+    },
+    "settings": {
+      "title": "Einstellungen",
+      "difficulty": "Schwierigkeit",
+      "easy": "Leicht",
+      "medium": "Mittel",
+      "hard": "Schwer",
+      "language": "Sprache",
+      "auto": "Automatisch",
+      "sound": "Soundeffekte",
+      "soundUnavailable": "Ton vorübergehend nicht verfügbar",
+      "save": "Speichern",
+      "session": "Speichern nicht möglich. Änderungen gelten nur bis zum Schließen oder Neuladen.",
+      "languageName": "Deutsch"
+    }
+  }
+}

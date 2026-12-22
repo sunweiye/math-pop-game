@@ -1,0 +1,66 @@
+.game-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  box-shadow: var(--mp-shadow-stage);
+}
+.game-world {
+  position: absolute;
+  inset: 0;
+}
+.logical-stage {
+  position: absolute;
+  width: 360px;
+  height: 640px;
+  transform: scale(var(--game-scale));
+  transform-origin: top left;
+}
+.theme-background,
+.track {
+  position: absolute;
+  inset: 0;
+  width: 360px;
+  height: 640px;
+  pointer-events: none;
+}
+.theme-background {
+  z-index: 0;
+}
+.track {
+  z-index: 10;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+}
+.track-edge {
+  stroke-width: 64px;
+  opacity: 0.8;
+}
+.track-glass {
+  stroke-width: 56px;
+  opacity: 0.75;
+}
+.track-highlight {
+  stroke-width: 3px;
+  opacity: 0.65;
+}
+.theme-entrance {
+  position: absolute;
+  width: 112px;
+  height: 108px;
+  z-index: 15;
+  pointer-events: none;
+}
+.theme-endpoint {
+  position: absolute;
+  width: 88px;
+  height: 80px;
+  z-index: 15;
+  pointer-events: none;
+}
+.theme-endpoint > img,
+.theme-endpoint > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

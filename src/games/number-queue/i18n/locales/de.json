@@ -1,0 +1,56 @@
+{
+  "game": {
+    "start": "Tippe zum Start",
+    "ballLabel": "Zahl {value}",
+    "pauseTitle": "Kleine Pause",
+    "pauseBody": "Dein Spiel ist pausiert.",
+    "resume": "Weiterspielen",
+    "restart": "Neu starten",
+    "pauseNote": "Spiel weiter, wenn du bereit bist.",
+    "wonTitle": "Alle geschafft!",
+    "wonBody": "Du hast alle {total} Zahlen eingesammelt.",
+    "lostTitle": "Eine Zahl ist vorbeigerutscht",
+    "lostBody": "Versuchen wir es noch mal.",
+    "replay": "Noch mal spielen"
+  },
+  "hud": {
+    "clearedLabel": "ENTFERNT",
+    "pause": "Pause",
+    "clearedProgress": "{cleared} von {total} Bällen"
+  },
+  "roundSetup": {
+    "title": "Wähle dein Spiel",
+    "target": "Zielzahl",
+    "operation": "Rechenart",
+    "addition": "Addition",
+    "subtraction": "Subtraktion",
+    "subtractionHelp": "Tippe in beliebiger Reihenfolge. Wir zeigen: größere Zahl − kleinere Zahl.",
+    "confirm": "Spiel starten"
+  },
+  "themes": {
+    "label": "Thema",
+    "forest": "Wald",
+    "orchard": "Obstgarten",
+    "station": "Bahnhof",
+    "energy": "Energie",
+    "ocean": "Meer",
+    "workshop": "Werkstatt"
+  },
+  "themeStatus": {
+    "forestWait": "Das Küken denkt nach. Warte kurz.",
+    "orchardFreeze": "Diese zwei Beutel brauchen kurz Zeit.",
+    "stationSpeed": "Der Zug fährt ab. Die Reihe bewegt sich kurz schneller.",
+    "energyWait": "Der Roboter stellt sich neu ein. Warte kurz.",
+    "oceanFreeze": "Diese zwei Dinge sind kurz in Blasen.",
+    "workshopSpeed": "Das Förderband bewegt sich kurz schneller.",
+    "ready": "Du kannst wieder wählen."
+  },
+  "themeGoal": {
+    "forest": "Hilf dem Küken, Zahlenwürmer einzusammeln, bevor sie in den Bau entwischen.",
+    "orchard": "Packe passende Zahlenbeutel ein, bevor sie den Obstgarten verlassen.",
+    "station": "Verlade passende Zahlenkisten, bevor sie den Bahnhof verlassen.",
+    "energy": "Sammle passende Energieteile für den Roboter, bevor sie den Rücklauf erreichen.",
+    "ocean": "Sammle passende Zahlenteile ein, bevor sie hinter die Boje treiben.",
+    "workshop": "Setze passende Zahlenbausteine zusammen, bevor sie die Baustelle verlassen."
+  }
+}

@@ -1,0 +1,7 @@
+.app-shell,
+.app-shell * {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}

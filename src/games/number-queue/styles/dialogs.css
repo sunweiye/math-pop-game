@@ -1,0 +1,20 @@
+.dialog-content > p {
+  margin: 0;
+}
+.dialog-content,
+.pause-options {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  gap: 16px;
+}
+.pause-options {
+  padding-bottom: 6px;
+}
+.pause-options > .action:focus-visible {
+  outline-offset: -4px;
+}
+.dialog-note {
+  font-size: 13px !important;
+}

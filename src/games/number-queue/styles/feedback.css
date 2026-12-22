@@ -1,0 +1,42 @@
+@media (prefers-reduced-motion: reduce) {
+  .progress-pulse,
+  .target-equation[data-error-active],
+  .ball-inner[data-error-active] {
+    animation: none;
+  }
+}
+@keyframes progress-pulse {
+  50% {
+    transform: scale(1.04);
+  }
+}
+@keyframes equation-error {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-2px);
+  }
+  50% {
+    transform: translateX(2px);
+  }
+  75% {
+    transform: translateX(-1px);
+  }
+}
+@keyframes ball-error {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+  75% {
+    transform: rotate(-2deg);
+  }
+}

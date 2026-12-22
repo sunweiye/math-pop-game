@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.vite/
+.vitest/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+.openai/
+*.tsbuildinfo
+language-subtag-registry.txt

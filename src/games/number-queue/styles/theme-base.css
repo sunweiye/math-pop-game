@@ -1,0 +1,25 @@
+/* Theme colors and visual feedback for Number Queue. */
+.nq-theme {
+  --nq-theme-ink: #253e4a;
+  --nq-theme-selected: #5026a5;
+  --nq-theme-error: #a63c45;
+  --nq-theme-pending: #855412;
+}
+
+.nq-theme,
+.theme-choices {
+  --nq-theme-ready: #246746;
+  --nq-icon-contrast: white;
+}
+
+.nq-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
