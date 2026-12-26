@@ -1,13 +1,19 @@
 import { expect, test, type Page } from '@playwright/test';
-import { seedOpening, startDefaultRound } from '../../../fixtures/games/number-queue/gameplay';
+import {
+  FOREST_LOCK_STEP_MS,
+  entryStepMs,
+  holdRoundClock,
+  seedOpening,
+  startDefaultRound,
+} from '../../../fixtures/games/number-queue/gameplay';
 
-async function ready(page: Page, shouldStart = true) {
+async function ready(page: Page, shouldStart = true, entryMs?: number) {
   await seedOpening(page, [4, 3, 6, 7, 1, 9]);
   await page.goto('/');
   await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuemax', '50');
   await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0');
   if (shouldStart) {
-    await startDefaultRound(page);
+    await startDefaultRound(page, 'click', entryMs);
   }
   await page.evaluate(() => {
     const starts: { name: string; duration: string }[] = [];
@@ -120,7 +126,8 @@ test('reduced motion preserves inequality and a 260 ms static progress outline w
   page,
 }, info) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await ready(page);
+  await holdRoundClock(page);
+  await ready(page, true, entryStepMs());
   await click(page, 4);
   await click(page, 3);
   await expect(page.locator('.target-equation > :not(.nq-sr-only)')).toHaveText([
@@ -145,6 +152,7 @@ test('reduced motion preserves inequality and a 260 ms static progress outline w
         transform === 'none' && animation === 'none' && outline !== 'none',
     ),
   ).toBe(true);
+  await page.clock.runFor(FOREST_LOCK_STEP_MS);
   await expect(page.locator('.theme-state.has-penalty')).toHaveCount(0);
   await click(page, 6);
   await click(page, 4);
@@ -163,7 +171,10 @@ test('reduced motion preserves inequality and a 260 ms static progress outline w
     body: await page.screenshot(),
     contentType: 'image/png',
   });
-  await page.waitForTimeout(280);
+  // Bound the cue on both sides of 260 ms, even if the screenshot takes longer.
+  await page.clock.runFor(259);
+  await expect(page.locator('.progress-card')).toHaveClass(/progress-static/);
+  await page.clock.runFor(21);
   await expect(page.locator('.progress-card')).not.toHaveClass(/progress-static/);
   await expect(page.locator('.target-equation')).toHaveText(/^6\s*\+\s*4\s*=\s*10$/);
 });
@@ -187,44 +198,32 @@ test('danger colors track the head through loss and reset on replay', async ({ p
       return { path: path.getAttribute('d')!, length, points };
     });
   await startDefaultRound(page);
-  const readRatio = async () => {
-    const head = await page.evaluate(() => {
-      // readRatio() assumes an attached track with a screen matrix and at least one current ball during this running-state poll. The at(-1) query has no local nonempty check; natural terminal movement is not proved away by this cast.
-      const path = document.querySelector('svg.track .track-edge') as SVGGeometryElement;
-      const box = [...document.querySelectorAll('[data-ball-id]')].at(-1)!.getBoundingClientRect();
-      const point = new DOMPoint(box.x + box.width / 2, box.y + box.height / 2).matrixTransform(
-        path.getScreenCTM()!.inverse(),
-      );
-      return { path: path.getAttribute('d'), x: point.x, y: point.y };
-    });
-    expect(head.path).toBe(native.path);
-    const closest = native.points.reduce((a, b) =>
-      Math.hypot(a.x - head.x, a.y - head.y) < Math.hypot(b.x - head.x, b.y - head.y) ? a : b,
-    );
-    // The loss threshold is one ball radius before the center of the endpoint.
-    return closest.s / (native.length - 26);
-  };
   const palette = [
     ['.track-edge', 'stroke', [113, 150, 91], [214, 106, 117]],
     ['.track-glass', 'stroke', [232, 236, 196], [255, 225, 219]],
     ['.track-highlight', 'stroke', [255, 255, 237], [255, 250, 232]],
     ['.theme-danger ellipse', 'stroke', [255, 209, 59], [242, 117, 100]],
   ] as const;
-  const observations: unknown[] = [];
-  // These increasing thresholds observe one natural head trajectory; finish each ratio/color capture before awaiting the later threshold.
-  for (const ratio of [2 / 3, 5 / 6, 0.98]) {
-    await expect
-      .poll(readRatio, { timeout: 80_000, intervals: [100] })
-      .toBeGreaterThanOrEqual(ratio);
-    const nativeRatio = await readRatio();
-    const colors = await page.evaluate(
+  // Position and palette belong to the same rendered frame, even on a busy runner.
+  const readFrame = async () => {
+    const head = await page.evaluate(
       (inputs) => {
+        const path = document.querySelector('svg.track .track-edge') as SVGGeometryElement;
+        const box = [...document.querySelectorAll('[data-ball-id]')]
+          .at(-1)!
+          .getBoundingClientRect();
+        const point = new DOMPoint(box.x + box.width / 2, box.y + box.height / 2).matrixTransform(
+          path.getScreenCTM()!.inverse(),
+        );
         // The evaluated page is the mounted game and the author logical-stage element owns --danger.
         const intensity = Number(
           getComputedStyle(document.querySelector('.logical-stage')!).getPropertyValue('--danger'),
         );
         // Each input selector comes from the fixed palette immediately above and names an author track/endpoint node in this mounted game.
         return {
+          path: path.getAttribute('d'),
+          x: point.x,
+          y: point.y,
           intensity,
           opacity: Number(getComputedStyle(document.querySelector('.theme-danger')!).opacity),
           warning: getComputedStyle(document.querySelector('.theme-danger path')!).stroke,
@@ -236,7 +235,25 @@ test('danger colors track the head through loss and reset on replay', async ({ p
       },
       palette.map(([selector, property]) => [selector, property] as const),
     );
-    // Native half-unit lookup and one renderer sample apart, not injected simulation s.
+    expect(head.path).toBe(native.path);
+    const closest = native.points.reduce((a, b) =>
+      Math.hypot(a.x - head.x, a.y - head.y) < Math.hypot(b.x - head.x, b.y - head.y) ? a : b,
+    );
+    return { nativeRatio: closest.s / (native.length - 26), colors: head };
+  };
+  const observations: unknown[] = [];
+  for (const ratio of [2 / 3, 5 / 6, 0.98]) {
+    let frame = await readFrame();
+    await expect
+      .poll(
+        async () => {
+          frame = await readFrame();
+          return frame.nativeRatio;
+        },
+        { timeout: 80_000, intervals: [100] },
+      )
+      .toBeGreaterThanOrEqual(ratio);
+    const { nativeRatio, colors } = frame;
     expect(Math.abs(colors.intensity - Math.max(0, 3 * nativeRatio - 2))).toBeLessThan(0.005);
     expect(colors.opacity).toBeCloseTo(colors.intensity, 5);
     expect(colors.warning).toBe('rgb(166, 60, 69)');

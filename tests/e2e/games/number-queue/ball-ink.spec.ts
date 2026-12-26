@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { entryStepMs, holdRoundClock } from '../../../fixtures/games/number-queue/gameplay';
 
 for (const colorScheme of ['light', 'dark'] as const) {
   test.describe(`Ball ink on a ${colorScheme} palette`, () => {
@@ -17,11 +18,15 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await page.addInitScript(() => {
         Math.random = () => 0.9999999999999999;
       });
+      await holdRoundClock(page);
       await page.goto('/');
       const forced = await page.evaluate(() => matchMedia('(forced-colors: active)').matches);
       expect(forced).toBe(true);
       await page.locator('.start-button').press('Enter');
       await page.getByRole('button', { name: 'Start game', exact: true }).press('Enter');
+      // Sample actual disabled and enabled paint without moving the digits during capture.
+      const midEntryMs = Math.floor(entryStepMs() / 2);
+      await page.clock.runFor(midEntryMs);
       const balls = page.locator('button[data-ball-id]');
       const entering = page.locator('button[data-ball-id]:disabled').first();
       const disabledInk = await entering.evaluate((ball) => {
@@ -35,6 +40,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
       if (browserName === 'chromium') {
         expect(disabledInk.ink).toBe(disabledInk.buttonInk);
       }
+      await page.clock.runFor(entryStepMs() - midEntryMs);
       await expect(page.locator('button[data-ball-id]:enabled')).toHaveCount(6);
 
       // Read the painted pixels before focus or selection can invalidate stale glyphs.

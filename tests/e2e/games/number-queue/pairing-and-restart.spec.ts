@@ -1,5 +1,9 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import {
+  CLOSURE_STEP_MS,
+  entryStepMs,
+  holdAfterBirth,
+  holdRoundClock,
   seedOpening,
   startDefaultRound,
   waitForPlayableBalls,
@@ -9,10 +13,13 @@ function balls(page: Page) {
   return page.locator('button[data-ball-id]');
 }
 
-async function ready(page: Page, values = [1, 9, 2, 8, 3, 7]) {
+const OPENING = [1, 9, 2, 8, 3, 7] as const;
+
+async function ready(page: Page, values: readonly number[] = OPENING) {
+  await holdRoundClock(page);
   await seedOpening(page, values);
   await page.goto('/');
-  await startDefaultRound(page);
+  await startDefaultRound(page, 'click', entryStepMs());
   await expect(balls(page)).toHaveCount(6);
   // balls(page) selects button[data-ball-id]; the real NumberBall contract supplies an aria-label on each result.
   expect(
@@ -33,9 +40,16 @@ async function clickMoving(page: Page, ball: Locator) {
   await page.mouse.click(box!.x + box!.width / 2, box!.y + box!.height / 2);
 }
 
-async function pair(page: Page, a: number, b: number, remaining: number) {
+async function pair(
+  page: Page,
+  a: number,
+  b: number,
+  remaining: number,
+  advanceMs = CLOSURE_STEP_MS,
+) {
   await clickMoving(page, page.getByRole('button', { name: `Number ${a}`, exact: true }).first());
   await clickMoving(page, page.getByRole('button', { name: `Number ${b}`, exact: true }).first());
+  await page.clock.runFor(advanceMs);
   await waitForPlayableBalls(page, remaining);
   await expect(balls(page)).toHaveCount(remaining);
   if (remaining) {
@@ -107,7 +121,9 @@ test('real clicks reject a wrong sum, accept reverse addition and visibly close 
   const equation = page.locator('.target-equation > :not(.nq-sr-only)');
   await expect(equation).toHaveText(['4', '+', '3', '≠', '10']);
   // A normal birth follows the input lock. Include the new ball in every closure check.
+  await page.clock.resume();
   await waitForPlayableBalls(page, 7);
+  await holdAfterBirth(page);
   const beforeClosure = await state(page);
   expect(beforeClosure.balls.map(({ id, value }) => ({ id, value }))).toEqual([
     { id: Math.max(...original.map(({ id }) => id)) + 1, value: 0 },
@@ -119,11 +135,15 @@ test('real clicks reject a wrong sum, accept reverse addition and visibly close 
   await clickMoving(page, page.getByRole('button', { name: 'Number 6', exact: true }));
   await clickMoving(page, page.getByRole('button', { name: 'Number 4', exact: true }));
   await expect(balls(page)).toHaveCount(5);
+  // Inspect the closing gap before the survivors snap back into regular spacing.
+  const sampleMs = Math.floor(CLOSURE_STEP_MS / 3);
+  await page.clock.runFor(sampleMs);
   const middleCenters = await centers(page);
   expect(middleCenters.every(({ disabled: isDisabled }) => isDisabled)).toBe(true);
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Pause', exact: true })).toBeEnabled();
   const middle = await state(page);
+  await page.clock.runFor(CLOSURE_STEP_MS - sampleMs);
   await expect(balls(page).first()).toBeEnabled();
   const closed = await state(page);
   expect(closed.balls.map(({ id, value }) => ({ id, value }))).toEqual(
@@ -181,12 +201,19 @@ test('keyboard restart opens setup directly and starts a fresh same-track round'
   await page.goto('/');
   await startDefaultRound(page);
   await expect(balls(page).first()).toBeEnabled();
-  const values = (await balls(page).locator('.ball-number').allTextContents()).map(Number);
-  const first = values.findIndex((value, i) => values.includes(10 - value, i + 1));
-  expect(first).toBeGreaterThanOrEqual(0);
-  const second = values.indexOf(10 - values[first]!, first + 1);
-  await clickMoving(page, balls(page).nth(first));
-  await clickMoving(page, balls(page).nth(second));
+  // A birth prepends a button. Keep both identities from the same frame through the clicks.
+  const opening = await balls(page).evaluateAll((buttons) =>
+    buttons.map((button) => ({
+      id: button.getAttribute('data-ball-id'),
+      value: Number(button.querySelector('.ball-number')?.textContent),
+    })),
+  );
+  const first = opening.find((a) => opening.some((b) => b.id !== a.id && a.value + b.value === 10));
+  expect(first).toBeDefined();
+  const second = opening.find((b) => b.id !== first!.id && first!.value + b.value === 10);
+  expect(second).toBeDefined();
+  await clickMoving(page, page.locator(`button[data-ball-id="${first!.id}"]`));
+  await clickMoving(page, page.locator(`button[data-ball-id="${second!.id}"]`));
   await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '2');
   await page.getByRole('button', { name: 'Pause', exact: true }).click();
   const paused = await state(page);
@@ -200,6 +227,7 @@ test('keyboard restart opens setup directly and starts a fresh same-track round'
   await page.keyboard.press('Tab');
   await expect(theme).toBeFocused();
   await page.locator('.setup-actions .green').click();
+  await waitForPlayableBalls(page, 6);
   await expect(balls(page).first()).toBeEnabled();
   await expect(page.getByRole('dialog')).toHaveCount(0);
   const restarted = await state(page);
@@ -225,15 +253,9 @@ test('clearing six keeps cleared progress and immediately refills six before dis
   page,
 }, info) => {
   await ready(page);
-  // Each pair consumes two current balls and changes the expected count for the next pair, so await the complete pair operation.
-  for (const [i, values] of [
-    [1, 9],
-    [2, 8],
-    [3, 7],
-  ].entries()) {
-    // Every literal pair row contains two operands. The spawned ball count is asserted before spawned.balls[0] is read.
-    await pair(page, values[0]!, values[1]!, i === 2 ? 6 : 4 - i * 2);
-  }
+  await pair(page, 1, 9, 4);
+  await pair(page, 2, 8, 2);
+  await pair(page, 3, 7, 6, entryStepMs());
   await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '6');
   await expect(page.locator('.target-card strong')).toHaveText('10');
   await expect(page.getByRole('button', { name: 'Pause', exact: true })).toBeEnabled();
@@ -242,6 +264,8 @@ test('clearing six keeps cleared progress and immediately refills six before dis
   expect(batch.balls).toHaveLength(6);
   expect(batch.balls.every(({ id }) => id >= 6)).toBe(true);
   expect(batch.progress).toBeUndefined();
+  // Observe both normal distance births in real time.
+  await page.clock.resume();
   await expect(balls(page)).toHaveCount(7, { timeout: 8000 });
   const spawned = await state(page);
   expect(spawned.clearedBalls).toBe('6');
@@ -265,7 +289,10 @@ test('a real single survivor stays visible and keeps its ID/value through motion
   page,
 }, info) => {
   await ready(page);
+  await page.clock.resume();
   await expect(balls(page)).toHaveCount(7, { timeout: 7500 });
+  // Keep the eighth ball out of the three closures and the single-survivor measurement.
+  await holdAfterBirth(page);
   // The chosen pairs decide which of the seven real buttons survives. Track their original
   // nodes before any removal so a transient replacement between endpoint assertions fails.
   const recorder = await page.evaluateHandle(() => {
@@ -303,15 +330,9 @@ test('a real single survivor stays visible and keeps its ID/value through motion
       return records.find((record) => record.id === id)?.samples ?? [];
     };
   });
-  // Each pair changes the same live board toward the one-survivor state; the next pair must use the settled result.
-  for (const [i, values] of [
-    [1, 9],
-    [2, 8],
-    [3, 7],
-  ].entries()) {
-    // Each literal pair contains two operands, and single.balls is asserted to have length one before its first item is saved. The before/moved bounding boxes across waitForTimeout(300) have no local null checks; survivor retention is what this scenario tests, not an already established temporal guarantee.
-    await pair(page, values[0]!, values[1]!, 5 - i * 2);
-  }
+  await pair(page, 1, 9, 5);
+  await pair(page, 2, 8, 3);
+  await pair(page, 3, 7, 1);
   const single = await state(page);
   expect(single.balls).toHaveLength(1);
   const survivor = single.balls[0]!;
@@ -319,11 +340,14 @@ test('a real single survivor stays visible and keeps its ID/value through motion
   await expect(node).toBeVisible();
   await expect(node).toBeInViewport();
   const before = await node.boundingBox();
-  await page.waitForTimeout(300);
+  await page.clock.runFor(300);
   const moved = await node.boundingBox();
+  expect(before).not.toBeNull();
+  expect(moved).not.toBeNull();
   expect(Math.hypot(moved!.x - before!.x, moved!.y - before!.y)).toBeGreaterThan(1);
   await page.getByRole('button', { name: 'Pause', exact: true }).click();
   const paused = await state(page);
+  await page.clock.resume();
   await page.waitForTimeout(350);
   expect(await state(page)).toEqual(paused);
   await page.getByRole('button', { name: 'Keep playing', exact: true }).click();
@@ -371,6 +395,7 @@ for (const moveFocus of [false, true]) {
     if (moveFocus) {
       await pause.focus();
     }
+    await page.clock.runFor(CLOSURE_STEP_MS);
     await expect(balls(page).first()).toBeEnabled();
     if (moveFocus) {
       await expect(pause).toBeFocused();

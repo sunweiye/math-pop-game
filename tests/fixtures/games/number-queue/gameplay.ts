@@ -1,5 +1,39 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 
+import {
+  CLOSURE_MS,
+  ENTRY_BASE_MS,
+  ENTRY_PER_BALL_MS,
+  THEME_PENALTIES,
+} from '@/games/number-queue/model/config';
+
+const FRAME_MS = 16;
+export const FOREST_LOCK_STEP_MS = THEME_PENALTIES.forest.durationMs + FRAME_MS;
+export const CLOSURE_STEP_MS = CLOSURE_MS + FRAME_MS;
+
+/** Include a final frame for Vue to publish the newly enabled buttons. */
+export function entryStepMs(count = 6): number {
+  return ENTRY_BASE_MS + count * ENTRY_PER_BALL_MS + FRAME_MS;
+}
+
+/** Hold browser time before navigation so slow driver commands cannot advance the queue. */
+export async function holdRoundClock(page: Page): Promise<void> {
+  await page.clock.install({ time: 0 });
+  await page.clock.pauseAt(60_000);
+}
+
+/** Pause again after real-time births. The second anchor is beyond the longest birth wait. */
+export async function holdAfterBirth(page: Page): Promise<void> {
+  await page.clock.pauseAt(120_000);
+}
+
+/** Pin the chosen button even if a normal birth prepends another ball during input. */
+export async function firstBall(page: Page): Promise<Locator> {
+  const id = await page.locator('button[data-ball-id]').first().getAttribute('data-ball-id');
+  expect(id).not.toBeNull();
+  return page.locator(`button[data-ball-id="${id}"]`);
+}
+
 type Input = 'click' | 'tap' | 'keyboard';
 
 async function activate(button: Locator, input: Input): Promise<void> {
@@ -68,13 +102,20 @@ export async function waitForPlayableBalls(page: Page, count: number): Promise<v
   );
 }
 
-export async function confirmDefaultRound(page: Page, input: Input = 'click'): Promise<void> {
+export async function confirmDefaultRound(
+  page: Page,
+  input: Input = 'click',
+  entryMs?: number,
+): Promise<void> {
   const setup = page.getByRole('dialog', { name: 'Choose your game' });
   await expect(setup.locator('input[name="round-theme"]:checked')).toHaveValue('forest');
   await expect(setup.locator('input[name="round-operation"]:checked')).toHaveValue('add');
   await expect(setup.locator('input[name="round-target"]:checked')).toHaveValue('10');
   await expect(page.locator('[data-ball-id]')).toHaveCount(0);
   await activate(setup.getByRole('button', { name: 'Start game', exact: true }), input);
+  if (entryMs !== undefined) {
+    await page.clock.runFor(entryMs);
+  }
   await waitForPlayableBalls(page, 6);
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(page.getByRole('button', { name: /^Number \d+$/ })).toHaveCount(6);
@@ -83,8 +124,12 @@ export async function confirmDefaultRound(page: Page, input: Input = 'click'): P
   await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0');
 }
 
-export async function startDefaultRound(page: Page, input: Input = 'click'): Promise<void> {
+export async function startDefaultRound(
+  page: Page,
+  input: Input = 'click',
+  entryMs?: number,
+): Promise<void> {
   await expectReadyExample(page);
   await activate(page.getByRole('button', { name: 'Tap to start', exact: true }), input);
-  await confirmDefaultRound(page, input);
+  await confirmDefaultRound(page, input, entryMs);
 }

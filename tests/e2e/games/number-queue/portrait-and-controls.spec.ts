@@ -1,13 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
 import {
   confirmDefaultRound,
+  firstBall,
   expectReadyExample,
   startDefaultRound,
 } from '../../../fixtures/games/number-queue/gameplay';
-
-function ballButtons(page: Page) {
-  return page.getByRole('button', { name: /^Number \d+$/ });
-}
 
 async function ready(page: Page) {
   await page.goto('/');
@@ -108,7 +105,7 @@ test('scroll and resize preserve real ball hit coordinates and selection', async
   await page.setViewportSize({ width: 375, height: 640 });
   await page.goto('/');
   await startDefaultRound(page);
-  const ball = ballButtons(page).first();
+  const ball = await firstBall(page);
   await ball.evaluate((element) =>
     element.scrollIntoView({ block: 'center', behavior: 'instant' }),
   );
@@ -136,7 +133,7 @@ test('native keyboard activates once, cancels, traps pause and explicitly resume
   await page.getByRole('button', { name: 'Tap to start', exact: true }).focus();
   await page.keyboard.press('Enter');
   await confirmDefaultRound(page, 'keyboard');
-  const ball = ballButtons(page).first();
+  const ball = await firstBall(page);
   await ball.focus();
   await page.keyboard.press('Space');
   await expect(ball).toHaveAttribute('aria-pressed', 'true');

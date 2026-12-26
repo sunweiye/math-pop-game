@@ -341,10 +341,15 @@ for (const width of [320, 375]) {
       );
       expect(before).toHaveLength(6);
       expect(before.map(({ label }) => label)).toEqual(values.map((value) => `Number ${value}`));
-      await clickMovingBall(balls(page).nth(0), page);
+      // A birth prepends a button. Target the two original nines even across a slow click.
+      const [first, second] = before;
+      if (!first?.id || !second?.id) {
+        throw new Error('Missing opening pair IDs');
+      }
+      await clickMovingBall(page.locator(`button[data-ball-id="${first.id}"]`), page);
       const feedback = page.locator('.target-equation');
       await feedback.evaluate(observeEquationVisibility);
-      await clickMovingBall(balls(page).nth(1), page);
+      await clickMovingBall(page.locator(`button[data-ball-id="${second.id}"]`), page);
       await expect(balls(page)).toHaveCount(6);
       expect(
         await balls(page).evaluateAll((nodes) =>

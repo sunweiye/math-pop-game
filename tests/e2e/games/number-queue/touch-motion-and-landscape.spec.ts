@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { startDefaultRound } from '../../../fixtures/games/number-queue/gameplay';
+import { firstBall, startDefaultRound } from '../../../fixtures/games/number-queue/gameplay';
 
 // These are browser-emulated input/preferences, not physical-device acceptance.
 test.use({ hasTouch: true });
@@ -8,7 +8,7 @@ test('touch selects and cancels the same real ball exactly once', async ({ page 
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/');
   await startDefaultRound(page, 'tap');
-  const ball = page.locator('button[data-ball-id]').first();
+  const ball = await firstBall(page);
   // Each touch must finish and expose its pressed state before the next touch toggles the same moving ball.
   for (const pressed of ['true', 'false']) {
     const box = await ball.boundingBox();
@@ -26,7 +26,7 @@ test('reduced motion removes selection decoration while necessary movement conti
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await startDefaultRound(page);
-  const ball = page.locator('button[data-ball-id]').first();
+  const ball = await firstBall(page);
   await ball.focus();
   await page.keyboard.press('Space');
   await expect(ball).toHaveAttribute('aria-pressed', 'true');
